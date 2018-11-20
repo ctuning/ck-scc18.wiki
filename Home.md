@@ -62,14 +62,19 @@ First you need to install Collective Knowledge framework (CK) as described
 If you have never used CK, we also suggest you to check this
 [CK getting started guide](https://github.com/ctuning/ck/wiki/First-Steps).
 You may also want to check how to [customize your CK installation](https://github.com/ctuning/ck/wiki/Customization).
+For example, you can use a useful feature to install all CK packages 
+inside CK "local" repository (scratchpad) as follows:
+```
+ $ ck set kernel var.install_to_env=yes
+```
 
-Note that [CK](https://github.com/ctuning/ck/wiki) 
+*Note that [CK](https://github.com/ctuning/ck/wiki) 
 is a continuously evolving community project similar to Wikipedia,
 so if you don't like something or something is not working, 
 please do not hesitate to send your feedback
 to the [public mailing list](https://groups.google.com/forum/#!forum/collective-knowledge),
 open tickets in related [CK GitHub repositories](http://cKnowledge.org/shared-repos.html),
-or even contribute patches, updates, new workflows and research components!
+or even contribute patches, updates, new workflows and research components!*
 
 
 
