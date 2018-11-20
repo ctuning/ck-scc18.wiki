@@ -1,3 +1,30 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [Related resources](#related-resources)
+- [Workflow authors and contributors](#workflow-authors-and-contributors)
+- [Installing and customizing CK](#installing-and-customizing-ck)
+- [Installing this workflow](#installing-this-workflow)
+- [Testing SeisSol proxy application via CK](#testing-seissol-proxy-application-via-ck)
+- [Helping CK to detect software dependencies](#helping-ck-to-detect-software-dependencies)
+  - [Intel compilers](#intel-compilers)
+  - [Intel MPI library](#intel-mpi-library)
+  - [GCC](#gcc)
+  - [SeisSol lib](#seissol-lib)
+  - [Troubleshooting](#troubleshooting)
+- [Installing SeisSol MPI version](#installing-seissol-mpi-version)
+- [Running SeisSol MPI workflow](#running-seissol-mpi-workflow)
+- [Customizing SeisSol workflow](#customizing-seissol-workflow)
+  - [SuperMUC  Phase 2](#supermuc--phase-2)
+  - [Shaheen  II](#shaheen--ii)
+  - [Cori](#cori)
+  - [Extra parameters](#extra-parameters)
+- [Next steps](#next-steps)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Introduction
 
 This repository contains a beta [Collective Knowledge](https://github.com/ctuning/ck) 
