@@ -150,11 +150,11 @@ adapt your workflow to any environment.
 This is particularly important for research workflows which should
 be able to run on continuously evolving software and hardware.
 
-**However the cons is that such workflows may be prepared 
+*However the cons is that such workflows may be prepared 
 with some untested dependencies and thus fail. 
 In such case, the CK concept is to let the community
 collaboratively improve such shared workflows and all related components
-in spirit of Wikipedia and similar to any agile development in open source projects.**
+in spirit of Wikipedia and similar to any agile development in open source projects.*
 
 For example, our LLNL colleagues noticed some unexpected behavior in the python detection
 plugin and opened this [https://github.com/ctuning/ck-env/issues/85](ticket) 
@@ -175,7 +175,7 @@ including [spack](https://spack.io), [easybuild](https://easybuild.readthedocs.i
 make, cmake, scons, etc.
 
 For example, see the [meta.json](https://github.com/ctuning/ck-scc18/blob/master/package/lib-seissol-scc18-proxy/.cm/meta.json) 
-of the SeisSol Proxy Library with other sub-dependencies.
+of the SeisSol Proxy Library with other [software sub-dependencies](https://github.com/ctuning/ck-scc18/blob/master/package/lib-seissol-scc18-proxy/.cm/meta.json#L26).
 
 If you encounter any problems during building and fix the, you can just restart 
 the same workflow until it detects or rebuilds all dependencies and runs this code:
@@ -193,13 +193,11 @@ community using this [public Google group](https://groups.google.com/forum/#!for
 
 
 
-
-
 # Helping CK to detect software dependencies
 
 Sometimes CK software detection plugins can't find a given software if it's in an unusual path,
-or if it simply takes too long to find it (see above issue with NFS). In such case, you
-can help CK to manually detect and register a given software.
+or if it simply takes too long to find it (we use brute-force search for simplicity). 
+In such case, you can help CK to manually detect and register a given software.
 
 For example, you can force CK to detect and register a given python version as follows:
 
@@ -208,9 +206,43 @@ $ ck detect soft --tags=compiler,python --full_path={full path to a given python
 $ ck show env --tags=compiler
 ```
 
+Alternatively, you can reduce the search paths in the CK as follows:
+
+```
+$ ck set kernel var.soft_search_dirs="{path1},{path2},..."
+```
+
+
+## Other GCC compilers
+
+Sometimes compilation may fail due to incompatible GCC 
+(we had some issues building SeisSol using GCC 7.3 on a few platforms).
+In such case, you can detect and register multiple GCC versions 
+to be used with the CK program workflows as follows:
+
+```
+$ ck detect soft --tags=compiler,gcc
+```
+
+If required GCC is in an unusual path, you can help CK detect it by providing a search path as follows:
+```
+$ ck detect soft:compiler.gcc --search_dirs={path to GCC installation}
+```
+or
+```
+$ ck detect soft:compiler.gcc --full_path={full path to gcc}
+```
+
+Next time you run the "seissol-proxy" workflow, CK will ask you which GCC to use:
+```
+ck run program:seissol-proxy
+```
+
+
 ## Intel compilers
 
-If you do not yet have Intel compilers installed on your system, you can download them from [here](https://software.intel.com/en-us/intel-compilers).
+If you would like to use Intel compilers in the CK program workflows, but did not
+yet install them, you can first download them from [here](https://software.intel.com/en-us/intel-compilers).
 You can then automatically detect and register them via CK as follows:
 
 ```
@@ -219,13 +251,14 @@ $ ck detect soft --tags=compiler,icc
 
 Note that if Intel compiler was not automatically found, you can provide a path to Intel installation as follows:
 ```
-$ ck detect soft --tags=compiler,icc --search-dirs={INSTALLATION_PATH}
+$ ck detect soft --tags=compiler,icc --search_dirs={INSTALLATION_PATH}
 ```
 
 If automatic detection is too slow (on NFS), use the following command:
 ```
 $ ck detect soft --tags=compiler,icc --full_path={full path to compilervars.sh}
 ```
+
 
 ## Intel MPI library
 
@@ -254,88 +287,51 @@ If automatic detection is too slow (on NFS), use the following command:
 $ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
 ```
 
-## GCC
 
-You can detect and register different GCC versions in the CK as follows:
-```
-$ ck detect soft --tags=compiler,gcc
-```
 
-OpenMPI will be later automatically detected or installed when you run seissol program for the first time.
 
-## SeisSol lib
 
-You can also try to install SeisSol library yourself via CK (useful for debugging)
-before running the workflow:
+# Installing SeisSol proxy library manually
+
+When troubleshooting workflows, you may want to install dependencies manually.
+For example, you can install SeisSol proxy application using CK package
+before running workflows as follows:
+
 
 ```
-ck install package:lib-seissol-scc18-proxy --reuse_deps
+$ ck install package:lib-seissol-scc18-proxy --reuse_deps
 ```
 
-
-
-## Troubleshooting
-
-If compilation fails due to incompatible GCC (we had some issues building SeisSol using GCC 7.3 on a few platforms), 
-you can detect other GCC versions via CK and then use them with above workflows as follows:
+You can also restart installation without downloading this application as follows:
 ```
-$ ck detect soft:compiler.gcc
-
+$ ck install package:lib-seissol-scc18 --reuse_deps --rebuild
 ```
 
-and then restart SeisSol installation;
+After you manage to successfully install it, you can run the workflow:
 ```
-ck install package:lib-seissol-scc18 --reuse_deps --rebuild
+ck run program:seissol-proxy
 ```
 
 
-If required GCC is in an unusual path, you can help CK detect it by providing a search path as follows:
-```
-$ ck detect soft:compiler.gcc --search_dirs={path to GCC installation}
-```
-or
-```
-$ ck detect soft:compiler.gcc --full_path={full path to gcc}
-```
-
-If you still encounter problems, please feel free to get in touch with the 
-[CK community](https://github.com/ctuning/ck/wiki/Contacts) and we will help you fix them. 
-You feedback is very important since the whole point of CK is to continuously and collaboratively 
-improve all shared research workflows and components thus gradually improving 
-their stability and reproducibility across diverse platforms and environments!
 
 
 
-# Installing SeisSol MPI version
 
-For example, you can now try to install full SeisSol application as follows:
 
-```
-ck install package:lib-seissol-scc18 --reuse_deps
-```
-
-You can see that CK now reuses all registered environments, and attempt to detect
-or install the new ones:
-
-```
-$ ck show env
-```
 
 
 
 # Running SeisSol MPI workflow
 
-*We are now working with the community to automate execution of this application via mpirun - 
-please join our [CK mailing list](https://groups.google.com/forum/#!forum/collective-knowledge)
-to follow the news!*
-
-In the mean time, you can try to run beta SeisSol workflow as follows:
+Since MPI version of SeisSol requires [more dependencies](https://github.com/ctuning/ck-scc18/blob/master/package/lib-seissol-scc18/.cm/meta.json#L26) 
+and is more fragile, we suggest you to manually install the library via CK:
 
 ```
-$ ck run program:seissol-netcdf
+ck install package:lib-seissol-scc18 --reuse_deps
 ```
 
-You can also start a CK virtual environment and run the code yourself as follows:
+If you managed to successfully build it, you can try to manually run using CK virtual environment as follows:
+
 ```
 $ ck virtual env --tags=lib,seissol
 
@@ -349,31 +345,41 @@ $ ck virtual env --tags=lib,seissol
 > echo ${CK_ENV_LIB_SEISSOL_SRC}
 ```
 
-# Customizing SeisSol workflow
+*We are now working with the community to automate execution of this application via mpirun - 
+please join our [CK mailing list](https://groups.google.com/forum/#!forum/collective-knowledge)
+to follow the news!*
+
+For example, you can try to run the beta CK program workflow for SeisSol as follows:
 
 ```
-$ ck run program:seissol-netcdf --env.MPI_NUM_PROCESSES=16 --env.OMP_NUM_THREADS=54
+$ ck run program:seissol-netcdf --cmd_key=mpi
 ```
 
-## SuperMUC  Phase 2
+
+## Customizing SeisSol workflow
+
+
+### Platform: SuperMUC Phase 2
 
 ```
-$ ck run program:seissol-netcdf --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
+$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-## Shaheen  II
+### Platform: Shaheen II
 
 ```
-$ ck run program:seissol-netcdf --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
+$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-## Cori
+### Platform: Cori
 
 ```
-$ ck run program:seissol-netcdf --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
+$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
 ```
 
-## Extra parameters
+### Extra parameters
+
+You can update the following parameters from bash
 
 ```
 $ export XDMFWRITER_ALIGNMENT=8388608
@@ -395,12 +401,28 @@ $ ck run program:seissol-netcdf ... --env.XDMFWRITER_ALIGNMENT=8388608 \
     --env.ASYNC_BUFFER_ALIGNMENT=8388608
 ```
 
-# Next steps
 
-Adding CK modules and scripts to automatically run and validate all experiments, share results 
-and generate interactive article similar to [this one](http://cKnowledge.org/rpi-crowd-tuning).
+
+
+
+# Contacting the CK community
+
+If you still encounter problems, please feel free to get in touch with the 
+[CK community](https://github.com/ctuning/ck/wiki/Contacts) and we will help you fix them. 
+You feedback is very important since the whole point of CK is to continuously and collaboratively 
+improve all shared research workflows and components thus gradually improving 
+their stability and reproducibility across diverse platforms and environments!
+
+
+
+
+# Future work
+
+We plan to add CK plugins to automatically run and validate all experiments, 
+share results and generate interactive articles similar to [this one](http://cKnowledge.org/rpi-crowd-tuning).
 
 * LLNL: add installation of all SeisSol dependencies with fixed versions (!) via [spack](https://github.com/spack/spack);
 * LLNL+dividiti: automate execution of SeisSol MPI via [Flux](https://github.com/flux-framework/flux-core);
 * UGent: check installation of dependencies via [easybuild](https://easybuild.readthedocs.io/en/latest);
 * dividiti: add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results.
+
