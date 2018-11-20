@@ -175,7 +175,12 @@ community using this [public Google group](https://groups.google.com/forum/#!for
 
 
 
-# Helping CK detect software dependencies
+
+
+
+
+
+# Helping CK to detect software dependencies
 
 Sometimes CK software detection plugins can't find a given software if it's in an unusual path,
 or if it simply takes too long to find it (see above issue with NFS). In such case, you
@@ -254,33 +259,6 @@ ck install package:lib-seissol-scc18-proxy --reuse_deps
 
 
 
-# Running the workflow again
-
-If all software dependencies were detected or installed successfully, 
-they will be automatically picked up by CK when you run the same workflow again:
-
-```
-ck run program:seissol-proxy
-```
-
-Furthermore, all these environments will be now reused across all other CK workflows!
-
-
-# Installing SeisSol MPI version
-
-For example, you can now try to install full SeisSol application as follows:
-
-```
-ck install package:lib-seissol-scc18 --reuse_deps
-```
-
-You can see that CK now reuses all registered environments, and attempt to detect
-or install the new ones:
-
-```
-$ ck show env
-```
-
 ## Troubleshooting
 
 If compilation fails due to incompatible GCC (we had some issues building SeisSol using GCC 7.3 on a few platforms), 
@@ -310,6 +288,25 @@ If you still encounter problems, please feel free to get in touch with the
 You feedback is very important since the whole point of CK is to continuously and collaboratively 
 improve all shared research workflows and components thus gradually improving 
 their stability and reproducibility across diverse platforms and environments!
+
+
+
+# Installing SeisSol MPI version
+
+For example, you can now try to install full SeisSol application as follows:
+
+```
+ck install package:lib-seissol-scc18 --reuse_deps
+```
+
+You can see that CK now reuses all registered environments, and attempt to detect
+or install the new ones:
+
+```
+$ ck show env
+```
+
+
 
 # Running SeisSol MPI workflow
 
