@@ -329,7 +329,17 @@ and is more fragile, we suggest you to manually install the library via CK:
 ck install package:lib-seissol-scc18 --reuse_deps
 ```
 
-If you managed to successfully build it, you can try to manually run using CK virtual environment as follows:
+*We are now working with the community to automate execution of this application via mpirun - 
+please join our [CK mailing list](https://groups.google.com/forum/#!forum/collective-knowledge)
+to follow the news!*
+
+For example, you can try to run the beta CK program workflow for SeisSol as follows:
+
+```
+$ ck run program:seissol-netcdf --cmd_key=mpi
+```
+
+You can also try to manually run it using CK virtual environment as follows:
 
 ```
 $ ck virtual env --tags=lib,seissol
@@ -344,15 +354,11 @@ $ ck virtual env --tags=lib,seissol
 > echo ${CK_ENV_LIB_SEISSOL_SRC}
 ```
 
-*We are now working with the community to automate execution of this application via mpirun - 
-please join our [CK mailing list](https://groups.google.com/forum/#!forum/collective-knowledge)
-to follow the news!*
-
-For example, you can try to run the beta CK program workflow for SeisSol as follows:
-
-```
-$ ck run program:seissol-netcdf --cmd_key=mpi
-```
+Note that CK will automatically download a CK dataset package 
+"dataset-seissol-sumatra-andaman-2004" from Zenodo 
+which requires around 700MB of free space:
+* [CK meta.json for this package](https://github.com/ctuning/ck-scc18/blob/master/package/dataset-seissol-sumatra-andaman-2004/.cm/meta.json)
+* [install script](https://github.com/ctuning/ck-scc18/blob/master/package/dataset-seissol-sumatra-andaman-2004/install.sh)
 
 
 
