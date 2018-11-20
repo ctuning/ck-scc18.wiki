@@ -5,6 +5,7 @@
 - [Introduction](#introduction)
 - [Installing and customizing CK](#installing-and-customizing-ck)
 - [Installing CK workflow for SeisSol](#installing-ck-workflow-for-seissol)
+- [Updating this workflow and dependencies](#updating-this-workflow-and-dependencies)
 - [Testing SeisSol proxy application via CK](#testing-seissol-proxy-application-via-ck)
 - [Helping CK to detect software dependencies](#helping-ck-to-detect-software-dependencies)
   - [Other GCC compilers](#other-gcc-compilers)
@@ -101,7 +102,12 @@ You can find where CK stores all such repositories as follows:
 $ ck find repo:ck-scc18
 ```
 
-You can also update all CK components (including CK framework if you installed it from GitHub) 
+
+
+
+# Updating this workflow and dependencies
+
+You can update all CK components (including CK framework if you installed it from GitHub) 
 at any time as follows:
 ```
 $ ck pull all --kernel
