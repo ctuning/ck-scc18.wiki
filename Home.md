@@ -1,6 +1,5 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Introduction](#introduction)
 - [Related resources](#related-resources)
@@ -25,6 +24,9 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+
+
+
 # Introduction
 
 This repository contains a beta [Collective Knowledge](https://github.com/ctuning/ck) 
@@ -34,11 +36,7 @@ across different platforms, environments and datasets.
 
 *Note that this is an ongoing and evolving project!*
 
-
-
-
-
-## Related resources
+**Related resources**
 
 * SeisSol paper: [Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake](https://dl.acm.org/citation.cfm?id=3126948)
 * Original SeisSol application: https://github.com/SeisSol/SeisSol
@@ -53,15 +51,6 @@ across different platforms, environments and datasets.
 
 
 
-
-
-# Workflow authors and contributors
-
-* Grigori Fursin, dividiti/cTuning foundation
-* Flavio Vella, Free University of Bozen-Bolzano
-* Stephen Herbein, LLNL
-* Carsten Uphoff, TUM
-* Michael Bader, TUM
 
 
 
