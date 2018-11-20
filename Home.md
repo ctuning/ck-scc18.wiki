@@ -1,11 +1,10 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Introduction](#introduction)
-- [Related resources](#related-resources)
-- [Workflow authors and contributors](#workflow-authors-and-contributors)
 - [Installing and customizing CK](#installing-and-customizing-ck)
-- [Installing this workflow](#installing-this-workflow)
+- [Installing CK workflow for SeisSol](#installing-ck-workflow-for-seissol)
 - [Testing SeisSol proxy application via CK](#testing-seissol-proxy-application-via-ck)
 - [Helping CK to detect software dependencies](#helping-ck-to-detect-software-dependencies)
   - [Intel compilers](#intel-compilers)
@@ -78,7 +77,7 @@ You may also want to check [CK customization](https://github.com/ctuning/ck/wiki
 
 
 
-# Installing this workflow
+# Installing CK workflow for SeisSol
 
 ```
 $ ck pull repo:ck-scc18
