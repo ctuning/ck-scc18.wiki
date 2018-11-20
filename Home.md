@@ -38,7 +38,7 @@ across different platforms, environments and datasets.
 
 
 
-# Related resources
+## Related resources
 
 * SeisSol paper: [Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake](https://dl.acm.org/citation.cfm?id=3126948)
 * Original SeisSol application: https://github.com/SeisSol/SeisSol
