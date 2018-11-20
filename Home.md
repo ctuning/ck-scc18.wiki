@@ -344,21 +344,6 @@ For example, you can try to run the beta CK program workflow for SeisSol as foll
 $ ck run program:seissol-netcdf --cmd_key=mpi
 ```
 
-You can also try to manually run it using CK virtual environment as follows:
-
-```
-$ ck virtual env --tags=lib,seissol
-
-> cd ${CK_ENV_LIB_SEISSOL_BIN}
-> ls
-
-> echo ${CK_ENV_LIB_SEISSOL_BINARY}
-> echo ${CK_ENV_LIB_SEISSOL_BINARY_FULL}
-> echo ${CK_ENV_LIB_SEISSOL_MAPLE}
-> echo ${CK_ENV_LIB_SEISSOL_SET}
-> echo ${CK_ENV_LIB_SEISSOL_SRC}
-```
-
 Note that CK will automatically download a CK dataset package 
 "dataset-seissol-sumatra-andaman-2004" from Zenodo 
 which requires around 700MB of free space:
@@ -398,6 +383,22 @@ variables:
         int boundary_element_localids(partitions, boundaries, boundary_elements) ;
 }
 ```
+
+You can also try to manually run SeisSol using CK virtual environment as follows:
+
+```
+$ ck virtual env --tags=lib,seissol
+
+> cd ${CK_ENV_LIB_SEISSOL_BIN}
+> ls
+
+> echo ${CK_ENV_LIB_SEISSOL_BINARY}
+> echo ${CK_ENV_LIB_SEISSOL_BINARY_FULL}
+> echo ${CK_ENV_LIB_SEISSOL_MAPLE}
+> echo ${CK_ENV_LIB_SEISSOL_SET}
+> echo ${CK_ENV_LIB_SEISSOL_SRC}
+```
+
 
 
 
