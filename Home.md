@@ -360,6 +360,40 @@ which requires around 700MB of free space:
 * [CK meta.json for this package](https://github.com/ctuning/ck-scc18/blob/master/package/dataset-seissol-sumatra-andaman-2004/.cm/meta.json)
 * [install script](https://github.com/ctuning/ck-scc18/blob/master/package/dataset-seissol-sumatra-andaman-2004/install.sh)
 
+You may need the following information about this mesh when customizing SeisSol execution:
+
+```
+fursin@velociti:~/CK/ck-scc18/program/seissol-netcdf/tmp$ /home/fursin/CK/local/env/6c8d46509d02e704/install/bin/ncdump -h 1003_topo30sec_wSplays_sim5_pumgenSM2.dtc1-v2-suma.20.nc
+
+netcdf \1003_topo30sec_wSplays_sim5_pumgenSM2.dtc1-v2-suma.20 {
+dimensions:
+        dimension = 3 ;
+        partitions = 20 ;
+        elements = 263993 ;
+        element_sides = 4 ;
+        element_vertices = 4 ;
+        vertices = 48428 ;
+        boundaries = 11 ;
+        boundary_elements = 2416 ;
+variables:
+        int element_size(partitions) ;
+        int element_vertices(partitions, elements, element_vertices) ;
+        int element_neighbors(partitions, elements, element_sides) ;
+        int element_boundaries(partitions, elements, element_sides) ;
+        int element_neighbor_sides(partitions, elements, element_sides) ;
+        int element_side_orientations(partitions, elements, element_sides) ;
+        int element_neighbor_ranks(partitions, elements, element_sides) ;
+        int element_mpi_indices(partitions, elements, element_sides) ;
+        int element_group(partitions, elements) ;
+        int vertex_size(partitions) ;
+        double vertex_coordinates(partitions, vertices, dimension) ;
+        int boundary_size(partitions) ;
+        int boundary_element_size(partitions, boundaries) ;
+        int boundary_element_rank(partitions, boundaries) ;
+        int boundary_element_localids(partitions, boundaries, boundary_elements) ;
+}
+```
+
 
 
 
