@@ -12,11 +12,11 @@
   - [Intel MPI library](#intel-mpi-library)
 - [Installing SeisSol proxy library manually](#installing-seissol-proxy-library-manually)
 - [Running SeisSol MPI workflow](#running-seissol-mpi-workflow)
-  - [Customizing SeisSol workflow](#customizing-seissol-workflow)
-    - [Platform: SuperMUC Phase 2](#platform-supermuc-phase-2)
-    - [Platform: Shaheen II](#platform-shaheen-ii)
-    - [Platform: Cori](#platform-cori)
-    - [Extra parameters](#extra-parameters)
+- [Customizing SeisSol workflow](#customizing-seissol-workflow)
+  - [Platform: SuperMUC Phase 2](#platform-supermuc-phase-2)
+  - [Platform: Shaheen II](#platform-shaheen-ii)
+  - [Platform: Cori](#platform-cori)
+  - [Extra parameters](#extra-parameters)
 - [Contacting the CK community](#contacting-the-ck-community)
 - [Future work](#future-work)
 
@@ -355,28 +355,31 @@ $ ck run program:seissol-netcdf --cmd_key=mpi
 ```
 
 
-## Customizing SeisSol workflow
 
 
-### Platform: SuperMUC Phase 2
+
+# Customizing SeisSol workflow
+
+
+## Platform: SuperMUC Phase 2
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-### Platform: Shaheen II
+## Platform: Shaheen II
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-### Platform: Cori
+## Platform: Cori
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
 ```
 
-### Extra parameters
+## Extra parameters
 
 You can update the following parameters from bash
 
