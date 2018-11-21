@@ -39,6 +39,7 @@ across different platforms, environments and datasets.
 
 * SeisSol paper: [Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake](https://dl.acm.org/citation.cfm?id=3126948)
 * Original SeisSol application: https://github.com/SeisSol/SeisSol
+* SeisSol wiki for SCC18: https://github.com/SeisSol/SeisSol/wiki/2018-Student-Cluster-Competition
 
 * Collective Knowledge project: http://cKnowledge.org
 * Collective Knowledge documentation: https://github.com/ctuning/ck/wiki
@@ -62,12 +63,11 @@ First you need to install Collective Knowledge framework (CK) as described
 
 If you have never used CK, we also suggest you to check this
 [CK getting started guide](https://github.com/ctuning/ck/wiki/First-Steps).
+
 You may also want to check how to [customize your CK installation](https://github.com/ctuning/ck/wiki/Customization).
-For example, you can use a useful feature to install all CK packages 
-inside CK "local" repository (scratchpad) as follows:
-```
- $ ck set kernel var.install_to_env=yes
-```
+For example, you can force CK to install all packages (code and data sets) to your scratch file system 
+using environment variable "CK_TOOLS"!
+
 
 *Note that [CK](https://github.com/ctuning/ck/wiki) 
 is a continuously evolving community project similar to Wikipedia,
@@ -113,6 +113,17 @@ at any time as follows:
 $ ck pull all --kernel
 ```
 
+If you want to re-detect and re-install all software after updating CK, 
+just remove the CK environment as follows:
+```
+$ ck clean env:*
+```
+
+You can turn off interactive mode by adding '-f' flag:
+
+```
+$ ck clean env:* -f
+```
 
 
 
@@ -466,6 +477,14 @@ If you still encounter problems, please feel free to get in touch with the
 You feedback is very important since the whole point of CK is to continuously and collaboratively 
 improve all shared research workflows and components thus gradually improving 
 their stability and reproducibility across diverse platforms and environments!
+
+
+
+
+# Acknowledgments
+
+We would like to thank [CSCS](https://www.cscs.ch) for providing resources to test this CK workflow.
+
 
 
 
