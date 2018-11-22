@@ -65,8 +65,12 @@ If you have never used CK, we also suggest you to check this
 [CK getting started guide](https://github.com/ctuning/ck/wiki/First-Steps).
 
 You may also want to check how to [customize your CK installation](https://github.com/ctuning/ck/wiki/Customization).
-For example, you can force CK to install all packages (code and data sets) to your scratch file system 
-using environment variable "CK_TOOLS"!
+For example, you can force CK to install all packages (code, data sets and models) to your scratch file system 
+instead of the default ${HOME}/CK-TOOLS by specifying the path using environment variable "CK_TOOLS"! 
+You can also specify where to install all CK repositories instead of the default ${HOME}/CK 
+using environment variable "CK_REPOS".
+
+
 
 
 *Note that [CK](https://github.com/ctuning/ck/wiki) 
@@ -323,9 +327,9 @@ before running workflows as follows:
 $ ck install package:lib-seissol-scc18-proxy --reuse_deps
 ```
 
-You can also restart installation without downloading this application as follows:
+You can also restart installation without downloading this library as follows:
 ```
-$ ck install package:lib-seissol-scc18 --reuse_deps --rebuild
+$ ck install package:lib-seissol-scc18-proxy --reuse_deps --rebuild
 ```
 
 After you manage to successfully install it, you can run the workflow:
@@ -342,23 +346,48 @@ ck run program:seissol-proxy
 
 
 
-# Running SeisSol MPI workflow
+# Preparing and running SeisSol MPI workflow
+
+## Installing and parameterizing SeisSol library
 
 Since MPI version of SeisSol requires [more dependencies](https://github.com/ctuning/ck-scc18/blob/master/package/lib-seissol-scc18/.cm/meta.json#L26) 
-and is more fragile, we suggest you to manually install the library via CK:
+and parameterization, we suggest you to install and parameterize this library via CK as follows:
 
 ```
-ck install package:lib-seissol-scc18 --reuse_deps
+$ ck install package:lib-seissol-scc18 --reuse_deps \
+             --env.CK_SEISSOL_TARGET_ARCH={d|s}{noarch|wsm|snb|knc|hsw|knl} 
+             --env.CK_SEISSOL_COMPILE_MODE={release|debug}
+             --env.CK_SEISSOL_ORDER=6
 ```
 
-*We are now working with the community to automate execution of this application via mpirun - 
-please join our [CK mailing list](https://groups.google.com/forum/#!forum/collective-knowledge)
-to follow the news!*
+or to install it with default values:
+```
+$ ck install package:lib-seissol-scc18 --reuse_deps
+```
 
-For example, you can try to run the beta CK program workflow for SeisSol as follows:
+* CK_SEISSOL_TARGET_ARCH=dsnb
+* CK_SEISSOL_COMPILE_MODE=release
+
+You can also install several libraries with different parameters at the same time. 
+Just add --extra_version flag with some identifier to the above command line such as:
+```
+$ ck install package:lib-seissol-scc18 --reuse_deps \
+             --env.CK_SEISSOL_COMPILE_MODE=debug \
+             --env.CK_SEISSOL_ORDER=4
+             --extra_version=my-debug-cfg-order-4
+```
+
+
+
+## Running SeisSol MPI
+
+You can now try to run SeisSol program. If you don't use any batch system
+you can try an MPI version as follows:
 
 ```
-$ ck run program:seissol-netcdf --cmd_key=mpi
+$ ck run program:seissol-netcdf --cmd_key=mpi \
+             --env.MPI_NUM_PROCESSES={number of processes (must be multiple of 20 when used with the default data set)} \
+             --env.OMP_NUM_THREADS={number of OpenMP threads}
 ```
 
 Note that CK will automatically download a CK dataset package 
@@ -401,48 +430,29 @@ variables:
 }
 ```
 
-You can also try to manually run SeisSol using CK virtual environment as follows:
 
-```
-$ ck virtual env --tags=lib,seissol
-
-> cd ${CK_ENV_LIB_SEISSOL_BIN}
-> ls
-
-> echo ${CK_ENV_LIB_SEISSOL_BINARY}
-> echo ${CK_ENV_LIB_SEISSOL_BINARY_FULL}
-> echo ${CK_ENV_LIB_SEISSOL_MAPLE}
-> echo ${CK_ENV_LIB_SEISSOL_SET}
-> echo ${CK_ENV_LIB_SEISSOL_SRC}
-```
+## Customizing SeisSol workflow
 
 
-
-
-
-
-# Customizing SeisSol workflow
-
-
-## Platform: SuperMUC Phase 2
+### Platform: SuperMUC Phase 2
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-## Platform: Shaheen II
+### Platform: Shaheen II
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-## Platform: Cori
+### Platform: Cori
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
 ```
 
-## Extra parameters
+### Extra parameters
 
 You can update the following parameters from bash
 
@@ -465,6 +475,68 @@ $ ck run program:seissol-netcdf ... --env.XDMFWRITER_ALIGNMENT=8388608 \
     --env.ASYNC_MODE=THREAD \
     --env.ASYNC_BUFFER_ALIGNMENT=8388608
 ```
+
+
+
+
+## Using Batch system
+
+### Slurm
+
+You can run SeisSol via Slurm as follows:
+
+```                                         
+ck run program:seissol-netcdf --cmd_key=mpi \
+              --env.JOB_MANAGER=slurm \
+              --env.MPI_NUM_PROCESSES=20 \
+              --env.OMP_NUM_THREADS=8 \
+              --env.SBATCH_NODES=20 \
+              --env.SBATCH_TIME="00:03:00"
+```
+
+Extra parameters:
+* SBATCH_JOB_NAME (default "ck-scc18")
+* SBATCH_TIME (default "00:05:00")
+* SBATCH_NODES" (default 20)
+* SBATCH_NTASKS_PER_CORE (default 1)
+* SBATCH_NTASKS_PER_NODE (default 1)
+* SBATCH_CPU_PER_TASK (default 1)
+* SBATCH_PARTITION (default "normal")
+* SBATCH_CONSTRAINT (default "mc")
+
+
+
+You can check the lastest status of your submission:
+```
+$ ck run program:seissol-netcdf --cmd_key=print-last-job-status
+```
+
+Finally, you can check the log of the last submission:
+```
+$ ck run program:seissol-netcdf --cmd_key=print-last-job-log-and-validate-results
+```
+
+**TBD: validation of results**
+
+
+
+## Running SeisSol binary without CK
+You can also try to manually run SeisSol binary using CK virtual environment as follows:
+
+```
+$ ck virtual env --tags=lib,seissol
+
+> cd ${CK_ENV_LIB_SEISSOL_BIN}
+> ls
+
+> echo ${CK_ENV_LIB_SEISSOL_BINARY}
+> echo ${CK_ENV_LIB_SEISSOL_BINARY_FULL}
+> echo ${CK_ENV_LIB_SEISSOL_MAPLE}
+> echo ${CK_ENV_LIB_SEISSOL_SET}
+> echo ${CK_ENV_LIB_SEISSOL_SRC}
+```
+
+
 
 
 
