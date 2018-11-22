@@ -387,8 +387,8 @@ $ ck install package:lib-seissol-scc18 --reuse_deps \
 
 ## Running SeisSol MPI
 
-You can now try to run SeisSol program. If you don't use any batch system
-you can try an MPI version as follows:
+You can now try to run SeisSol program (see related [CK entry](https://github.com/ctuning/ck-scc18/tree/master/program/seissol-netcdf)). 
+If you don't use any batch system, you can run it via CK as follows:
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi \
