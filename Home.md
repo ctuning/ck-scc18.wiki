@@ -446,6 +446,9 @@ $ ck find program:seissol-netcdf
 $ cd `ck find program:seissol-netcdf`/tmp
 ```
 
+Furthermore, CK will compare the output with the reference results from the published paper using the following plugin:
+* https://github.com/ctuning/ck-scc18/blob/master/program/seissol-netcdf/ck_print_job_log.py#L9
+
 
 
 ## Running SeisSol MPI with a small data set
@@ -551,8 +554,6 @@ Finally, you can check the log of the last job:
 ```
 $ ck run program:seissol-netcdf --cmd_key=print-last-job-log-and-validate-results
 ```
-
-**TBD: validation of results**
 
 
 
