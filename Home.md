@@ -15,12 +15,13 @@
 - [Preparing and running SeisSol MPI workflow](#preparing-and-running-seissol-mpi-workflow)
   - [Installing and parameterizing SeisSol library](#installing-and-parameterizing-seissol-library)
   - [Running SeisSol MPI](#running-seissol-mpi)
+  - [Running SeisSol MPI with a small data set](#running-seissol-mpi-with-a-small-data-set)
   - [Customizing SeisSol workflow](#customizing-seissol-workflow)
     - [Platform: SuperMUC Phase 2](#platform-supermuc-phase-2)
     - [Platform: Shaheen II](#platform-shaheen-ii)
     - [Platform: Cori](#platform-cori)
     - [Extra parameters](#extra-parameters)
-  - [Using Batch system](#using-batch-system)
+  - [Using job managers](#using-job-managers)
     - [Slurm](#slurm)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
 - [Contacting the CK community](#contacting-the-ck-community)
@@ -385,6 +386,9 @@ $ ck install package:lib-seissol-scc18 --reuse_deps \
 
 
 
+
+
+
 ## Running SeisSol MPI
 
 You can now try to run SeisSol program (see related [CK entry](https://github.com/ctuning/ck-scc18/tree/master/program/seissol-netcdf)). 
@@ -436,6 +440,27 @@ variables:
 }
 ```
 
+Note, that CK will create a tmp directory in the "program:seissol-netcdf" entry and will record SeisSol outputs and checkpoints there. You can find this directory as follows:
+```
+$ ck find program:seissol-netcdf
+$ cd `ck find program:seissol-netcdf`/tmp
+```
+
+
+
+## Running SeisSol MPI with a small data set
+
+Before running long simulations, you may want to test the workflow. You can do so by limiting simulation time as follows:
+```
+$ ck run program:seissol-netcdf --cmd_key=mpi \
+         --env.MPI_NUM_PROCESSES=20 \
+         --env.OMP_NUM_THREADS=8 \
+         --env.LIMIT_SEISSOL_TIME=0.1
+```
+
+
+
+
 
 ## Customizing SeisSol workflow
 
@@ -485,7 +510,7 @@ $ ck run program:seissol-netcdf ... --env.XDMFWRITER_ALIGNMENT=8388608 \
 
 
 
-## Using Batch system
+## Using job managers
 
 ### Slurm
 
@@ -493,6 +518,8 @@ You can run SeisSol via Slurm as follows:
 
 ```                                         
 ck run program:seissol-netcdf --cmd_key=mpi \
+              --env.MPI_NUM_PROCESSES=20 \
+              --env.OMP_NUM_THREADS=8 \
               --env.JOB_MANAGER=slurm \
               --env.MPI_NUM_PROCESSES=20 \
               --env.OMP_NUM_THREADS=8 \
@@ -511,13 +538,16 @@ Extra parameters:
 * SBATCH_CONSTRAINT (default "mc")
 
 
+Add flag --clean to clean all SeisSol outputs and checkpoints 
+(it removes "tmp" directory)!
 
-You can check the lastest status of your submission:
+
+You can then check the latest status of your job:
 ```
 $ ck run program:seissol-netcdf --cmd_key=print-last-job-status
 ```
 
-Finally, you can check the log of the last submission:
+Finally, you can check the log of the last job:
 ```
 $ ck run program:seissol-netcdf --cmd_key=print-last-job-log-and-validate-results
 ```
@@ -576,4 +606,5 @@ share results and generate interactive articles similar to [this one](http://cKn
 * LLNL+dividiti: automate execution of SeisSol MPI via [Flux](https://github.com/flux-framework/flux-core);
 * UGent: check installation of dependencies via [easybuild](https://easybuild.readthedocs.io/en/latest);
 * dividiti: add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results.
+* TUM+dividiti: test validation of output
 
