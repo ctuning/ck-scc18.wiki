@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
+- [Workflow authors and contributors](#workflow-authors-and-contributors)
 - [Introduction](#introduction)
 - [Installing and customizing CK](#installing-and-customizing-ck)
 - [Installing CK workflow for SeisSol](#installing-ck-workflow-for-seissol)
@@ -29,6 +30,17 @@
 - [Future work](#future-work)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
+
+
+# Workflow authors and contributors
+
+* Grigori Fursin, dividiti/cTuning foundation (SC19 reproducibility vice-chair)
+* Flavio Vella, Free University of Bozen-Bolzano
+* Stephen Herbein, LLNL
+* Carsten Uphoff, TUM
+* Michael Bader, TUM
 
 
 
