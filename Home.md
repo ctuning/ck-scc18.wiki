@@ -542,13 +542,17 @@ You can run SeisSol via Slurm as follows:
 
 ```                                         
 ck run program:seissol-netcdf --cmd_key=mpi \
-              --env.MPI_NUM_PROCESSES=20 \
-              --env.OMP_NUM_THREADS=8 \
+                                            \
               --env.JOB_MANAGER=slurm \
               --env.MPI_NUM_PROCESSES=20 \
               --env.OMP_NUM_THREADS=8 \
               --env.SBATCH_NODES=20 \
-              --env.SBATCH_TIME="00:03:00"
+              --env.SBATCH_TIME="00:03:00" \
+                                           \
+              --env.LIMIT_SEISSOL_TIME=0.1 \
+                                           \
+              --env.MPI_NUM_PROCESSES=20 \
+              --env.OMP_NUM_THREADS=8
 ```
 
 Extra parameters:
