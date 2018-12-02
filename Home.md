@@ -153,10 +153,11 @@ $ ck clean env:* -f
 # Testing SeisSol proxy application via CK
 
 Now you can try to automatically build and run a simple 1-node 
-SeisSol proxy application to understand how portable CK program workflow works:
+SeisSol proxy application to understand how portable CK program workflow works
+(select "seissol-proxy" from the list of available command lines):
 
 ```
-ck run program:seissol-proxy
+$ ck run program:seissol-proxy
 ```
 
 CK concept of [portable workflows](https://github.com/ctuning/ck/wiki/Portable-workflows) 
@@ -224,7 +225,15 @@ of the SeisSol Proxy Library with other [software sub-dependencies](https://gith
 If you encounter any problems during building and fix the, you can just restart 
 the same workflow until it detects or rebuilds all dependencies and runs this code:
 ```
-ck run program:seissol-proxy
+$ ck run program:seissol-proxy
+```
+
+You can also customize the execution of the proxy app as follows:
+```
+$ ck run program:seissol-proxy --cmd_key=seissol-proxy \
+                               --env.CELLS={number of cells} \
+                               --env.TIMESTEP={time step} \
+                               --env.KERNELS={all|local|neigh|ader|localwoader|neigh_dr|godunov_dr}
 ```
 
 **If you still experience troubles or don't understand something,
@@ -392,7 +401,7 @@ Just add --extra_version flag with some identifier to the above command line suc
 ```
 $ ck install package:lib-seissol-scc18 --reuse_deps \
              --env.CK_SEISSOL_COMPILE_MODE=debug \
-             --env.CK_SEISSOL_ORDER=4
+             --env.CK_SEISSOL_ORDER=4 \
              --extra_version=my-debug-cfg-order-4
 ```
 
