@@ -638,4 +638,4 @@ share results and generate interactive articles similar to [this one](http://cKn
 
 We also plan to add CK workflow and packages for the latest version of SeisSol 
 with the new mesh structure and data sets in this 
-[ck-graph-analytics][https://github.com/ctuning/ck-graph-analytics] repository.
+[ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository.
