@@ -383,9 +383,11 @@ and parameterization, we suggest you to install and parameterize this library vi
 
 ```
 $ ck install package:lib-seissol-scc18 --reuse_deps \
-             --env.CK_SEISSOL_TARGET_ARCH={d|s}{noarch|wsm|snb|knc|hsw|knl} 
-             --env.CK_SEISSOL_COMPILE_MODE={release|debug}
-             --env.CK_SEISSOL_ORDER=6
+             --env.CK_SEISSOL_TARGET_ARCH={d|s}{noarch|wsm|snb|knc|hsw|knl} \
+             --env.CK_SEISSOL_COMPILE_MODE={release|debug} \
+             --env.CK_SEISSOL_ORDER=6 \
+             --env.CK_SEISSOL_LOG_LEVEL=error \
+             --env.CK_SEISSOL_LOG_LEVEL0=info
 ```
 
 or to install it with default values:
