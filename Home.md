@@ -9,9 +9,13 @@
 - [Updating this workflow and dependencies](#updating-this-workflow-and-dependencies)
 - [Testing SeisSol proxy application via CK](#testing-seissol-proxy-application-via-ck)
 - [Helping CK to detect software dependencies](#helping-ck-to-detect-software-dependencies)
-  - [Other GCC compilers](#other-gcc-compilers)
-  - [Intel compilers](#intel-compilers)
-  - [Intel MPI library](#intel-mpi-library)
+  - [Detecting multiple GCC compilers](#detecting-multiple-gcc-compilers)
+  - [Intel compilers and MPI](#intel-compilers-and-mpi)
+    - [Detecting multiple Intel compilers](#detecting-multiple-intel-compilers)
+  - [Detecting Intel MPI library](#detecting-intel-mpi-library)
+- [Using stable dependencies](#using-stable-dependencies)
+  - [Installing dependencies via Spack](#installing-dependencies-via-spack)
+  - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
 - [Installing SeisSol proxy library manually](#installing-seissol-proxy-library-manually)
 - [Preparing and running SeisSol MPI workflow](#preparing-and-running-seissol-mpi-workflow)
   - [Installing and parameterizing SeisSol library](#installing-and-parameterizing-seissol-library)
@@ -24,6 +28,7 @@
     - [Extra parameters](#extra-parameters)
   - [Using job managers](#using-job-managers)
     - [Slurm](#slurm)
+    - [Flux](#flux)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
 - [Contacting the CK community](#contacting-the-ck-community)
 - [Acknowledgments](#acknowledgments)
@@ -266,7 +271,7 @@ $ ck set kernel var.soft_search_dirs="{path1},{path2},..."
 ```
 
 
-## Other GCC compilers
+## Detecting multiple GCC compilers
 
 Sometimes compilation may fail due to incompatible GCC 
 (we had some issues building SeisSol using GCC 7.3 on a few platforms).
@@ -292,7 +297,13 @@ ck run program:seissol-proxy
 ```
 
 
-## Intel compilers
+## Intel compilers and MPI
+
+Note that you need to use Intel compilers and Intel MPI at the same time!
+We managed to compile and run SeisSol using 2017 and 2018 versions, 
+but encountered some run-time errors with 2019 version!
+
+### Detecting multiple Intel compilers
 
 If you would like to use Intel compilers in the CK program workflows, but did not
 yet install them, you can first download them from [here](https://software.intel.com/en-us/intel-compilers).
@@ -311,9 +322,7 @@ If automatic detection is too slow (on NFS), use the following command:
 ```
 $ ck detect soft --tags=compiler,icc --full_path={full path to compilervars.sh}
 ```
-
-
-## Intel MPI library
+## Detecting Intel MPI library
 
 Install Intel MPI lib following the instruction [here](https://software.seek.intel.com/performance-libraries)
 or via [**apt**](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo)
@@ -339,6 +348,19 @@ If automatic detection is too slow (on NFS), use the following command:
 ```
 $ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
 ```
+
+
+
+
+# Using stable dependencies
+
+## Installing dependencies via Spack
+
+TBD
+
+## Installing dependencies via EasyBuild
+
+TBD
 
 
 
@@ -581,6 +603,12 @@ Finally, you can check the log of the last job:
 ```
 $ ck run program:seissol-netcdf --cmd_key=print-last-job-log-and-validate-results
 ```
+
+
+
+### Flux
+
+TBD
 
 
 
