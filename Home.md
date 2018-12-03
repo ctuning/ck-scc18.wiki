@@ -8,27 +8,26 @@
 - [Installing CK workflow for SeisSol](#installing-ck-workflow-for-seissol)
 - [Updating this workflow and dependencies](#updating-this-workflow-and-dependencies)
 - [Testing SeisSol proxy application via CK](#testing-seissol-proxy-application-via-ck)
-- [Helping CK to detect software dependencies](#helping-ck-to-detect-software-dependencies)
-  - [Detecting multiple GCC compilers](#detecting-multiple-gcc-compilers)
-  - [Intel compilers and MPI](#intel-compilers-and-mpi)
-    - [Detecting multiple Intel compilers](#detecting-multiple-intel-compilers)
-  - [Detecting Intel MPI library](#detecting-intel-mpi-library)
-- [Using stable dependencies](#using-stable-dependencies)
-  - [Installing dependencies via Spack](#installing-dependencies-via-spack)
-  - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
 - [Installing SeisSol proxy library manually](#installing-seissol-proxy-library-manually)
 - [Preparing and running SeisSol MPI workflow](#preparing-and-running-seissol-mpi-workflow)
   - [Installing and parameterizing SeisSol library](#installing-and-parameterizing-seissol-library)
   - [Running SeisSol MPI](#running-seissol-mpi)
   - [Running SeisSol MPI with a small data set](#running-seissol-mpi-with-a-small-data-set)
-  - [Customizing SeisSol workflow](#customizing-seissol-workflow)
-    - [Platform: SuperMUC Phase 2](#platform-supermuc-phase-2)
-    - [Platform: Shaheen II](#platform-shaheen-ii)
-    - [Platform: Cori](#platform-cori)
-    - [Extra parameters](#extra-parameters)
   - [Using job managers](#using-job-managers)
     - [Slurm](#slurm)
     - [Flux](#flux)
+  - [Customizing SeisSol workflow](#customizing-seissol-workflow)
+    - [Using different MPI libraries](#using-different-mpi-libraries)
+    - [Using Intel compilers and MPI](#using-intel-compilers-and-mpi)
+      - [Detecting multiple Intel compilers](#detecting-multiple-intel-compilers)
+      - [Detecting Intel MPI library](#detecting-intel-mpi-library)
+    - [Using stable dependencies](#using-stable-dependencies)
+    - [Installing dependencies via Spack](#installing-dependencies-via-spack)
+    - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
+    - [Using "SuperMUC Phase 2" platform](#using-supermuc-phase-2-platform)
+    - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
+    - [Using "Cori" platform](#using-cori-platform)
+    - [Changing other parameters](#changing-other-parameters)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
 - [Contacting the CK community](#contacting-the-ck-community)
 - [Acknowledgments](#acknowledgments)
@@ -251,117 +250,6 @@ community using this [public Google group](https://groups.google.com/forum/#!for
 
 
 
-# Helping CK to detect software dependencies
-
-Sometimes CK software detection plugins can't find a given software if it's in an unusual path,
-or if it simply takes too long to find it (we use brute-force search for simplicity). 
-In such case, you can help CK to manually detect and register a given software.
-
-For example, you can force CK to detect and register a given python version as follows:
-
-```
-$ ck detect soft --tags=compiler,python --full_path={full path to a given python compiler}
-$ ck show env --tags=compiler
-```
-
-Alternatively, you can reduce the search paths in the CK as follows:
-
-```
-$ ck set kernel var.soft_search_dirs="{path1},{path2},..."
-```
-
-
-## Detecting multiple GCC compilers
-
-Sometimes compilation may fail due to incompatible GCC 
-(we had some issues building SeisSol using GCC 7.3 on a few platforms).
-In such case, you can detect and register multiple GCC versions 
-to be used with the CK program workflows as follows:
-
-```
-$ ck detect soft --tags=compiler,gcc
-```
-
-If required GCC is in an unusual path, you can help CK detect it by providing a search path as follows:
-```
-$ ck detect soft:compiler.gcc --search_dirs={path to GCC installation}
-```
-or
-```
-$ ck detect soft:compiler.gcc --full_path={full path to gcc}
-```
-
-Next time you run the "seissol-proxy" workflow, CK will ask you which GCC to use:
-```
-ck run program:seissol-proxy
-```
-
-
-## Intel compilers and MPI
-
-Note that you need to use Intel compilers and Intel MPI at the same time!
-We managed to compile and run SeisSol using 2017 and 2018 versions, 
-but encountered some run-time errors with 2019 version!
-
-### Detecting multiple Intel compilers
-
-If you would like to use Intel compilers in the CK program workflows, but did not
-yet install them, you can first download them from [here](https://software.intel.com/en-us/intel-compilers).
-You can then automatically detect and register them via CK as follows:
-
-```
-$ ck detect soft --tags=compiler,icc
-```
-
-Note that if Intel compiler was not automatically found, you can provide a path to Intel installation as follows:
-```
-$ ck detect soft --tags=compiler,icc --search_dirs={INSTALLATION_PATH}
-```
-
-If automatic detection is too slow (on NFS), use the following command:
-```
-$ ck detect soft --tags=compiler,icc --full_path={full path to compilervars.sh}
-```
-## Detecting Intel MPI library
-
-Install Intel MPI lib following the instruction [here](https://software.seek.intel.com/performance-libraries)
-or via [**apt**](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo)
-
-```
-1. wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS-2019.PUB
-2. apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS-2019.PUB
-
-3. sudo wget https://apt.repos.intel.com/setup/intelproducts.list -O /etc/apt/sources.list.d/intelproducts.list
-4. sudo sh -c 'echo deb https://apt.repos.intel.com/mpi all main > /etc/apt/sources.list.d/intel-mpi.list'
-5. sudo apt-get update
-6. sudo apt-get install intel-mpi
-
-7. ck detect soft --tags=lib,mpi,intel
-```
-
-Note that if this library is installed in an unusual path, you can help CK detect it as follows:
-```
-7. ck detect soft --tags=lib,mpi,intel --search_dirs={INSTALLATION_PATH}
-```
-
-If automatic detection is too slow (on NFS), use the following command:
-```
-$ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
-```
-
-
-
-
-# Using stable dependencies
-
-## Installing dependencies via Spack
-
-TBD
-
-## Installing dependencies via EasyBuild
-
-TBD
-
 
 
 
@@ -496,6 +384,8 @@ Furthermore, CK will compare the output with the reference results from the publ
 
 
 
+
+
 ## Running SeisSol MPI with a small data set
 
 Before running long simulations, you may want to test the workflow. You can do so by limiting simulation time as follows:
@@ -504,55 +394,6 @@ $ ck run program:seissol-netcdf --cmd_key=mpi \
          --env.MPI_NUM_PROCESSES=20 \
          --env.OMP_NUM_THREADS=8 \
          --env.LIMIT_SEISSOL_TIME=0.1
-```
-
-
-
-
-
-## Customizing SeisSol workflow
-
-
-### Platform: SuperMUC Phase 2
-
-```
-$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
-```
-
-### Platform: Shaheen II
-
-```
-$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
-```
-
-### Platform: Cori
-
-```
-$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
-```
-
-### Extra parameters
-
-You can update the following parameters from bash
-
-```
-$ export XDMFWRITER_ALIGNMENT=8388608
-$ export XDMFWRITER_BLOCK_SIZE=8388608
-$ export SEISSOL_CHECKPOINT_ALIGNMENT=8388608
-$ export SEISSOL_CHECKPOINT_DIRECT=1
-$ export ASYNC_MODE=THREAD
-$ export ASYNC_BUFFER_ALIGNMENT=8388608
-```
-
-or via CK
-
-```
-$ ck run program:seissol-netcdf ... --env.XDMFWRITER_ALIGNMENT=8388608 \
-    --env.XDMFWRITER_BLOCK_SIZE=8388608 \
-    --env.SEISSOL_CHECKPOINT_ALIGNMENT=8388608 \
-    --env.SEISSOL_CHECKPOINT_DIRECT=1 \
-    --env.ASYNC_MODE=THREAD \
-    --env.ASYNC_BUFFER_ALIGNMENT=8388608
 ```
 
 
@@ -609,6 +450,146 @@ $ ck run program:seissol-netcdf --cmd_key=print-last-job-log-and-validate-result
 ### Flux
 
 TBD
+
+
+
+
+
+
+## Customizing SeisSol workflow
+
+
+### Using different MPI libraries
+
+You can detect and register other MPI libraries as follows:
+```
+$ ck detect soft:lib.mpi
+```
+If required MPI library is in an unusual path, you can help CK detect it by providing a search path as follows:
+```
+$ ck detect soft:lib.mpi --search_dirs={path to MPI installation}
+```
+
+Next time you build SeisSol package, CK will ask you which MPI library to use:
+```
+$ ck install package:lib-seissol-scc18 --reuse_deps
+```
+
+
+### Using Intel compilers and MPI
+
+Note that you need to use Intel compilers and Intel MPI at the same time!
+We managed to compile and run SeisSol using 2017 and 2018 versions, 
+but encountered some run-time errors with 2019 version!
+
+#### Detecting multiple Intel compilers
+
+If you would like to use Intel compilers in the CK program workflows, but did not
+yet install them, you can first download them from [here](https://software.intel.com/en-us/intel-compilers).
+You can then automatically detect and register them via CK as follows:
+
+```
+$ ck detect soft --tags=compiler,icc
+```
+
+Note that if Intel compiler was not automatically found, you can provide a path to Intel installation as follows:
+```
+$ ck detect soft --tags=compiler,icc --search_dirs={INSTALLATION_PATH}
+```
+
+If automatic detection is too slow (on NFS), use the following command:
+```
+$ ck detect soft --tags=compiler,icc --full_path={full path to compilervars.sh}
+```
+#### Detecting Intel MPI library
+
+Install Intel MPI lib following the instruction [here](https://software.seek.intel.com/performance-libraries)
+or via [**apt**](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo)
+
+```
+1. wget https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS-2019.PUB
+2. apt-key add GPG-PUB-KEY-INTEL-SW-PRODUCTS-2019.PUB
+
+3. sudo wget https://apt.repos.intel.com/setup/intelproducts.list -O /etc/apt/sources.list.d/intelproducts.list
+4. sudo sh -c 'echo deb https://apt.repos.intel.com/mpi all main > /etc/apt/sources.list.d/intel-mpi.list'
+5. sudo apt-get update
+6. sudo apt-get install intel-mpi
+
+7. ck detect soft --tags=lib,mpi,intel
+```
+
+Note that if this library is installed in an unusual path, you can help CK detect it as follows:
+```
+7. ck detect soft --tags=lib,mpi,intel --search_dirs={INSTALLATION_PATH}
+```
+
+If automatic detection is too slow (on NFS), use the following command:
+```
+$ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
+```
+
+
+
+
+### Using stable dependencies
+
+### Installing dependencies via Spack
+
+TBD
+
+### Installing dependencies via EasyBuild
+
+TBD
+
+
+
+
+### Using "SuperMUC Phase 2" platform
+
+```
+$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
+```
+
+### Using "Shaheen II" platform
+
+```
+$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
+```
+
+### Using "Cori" platform
+
+```
+$ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
+```
+
+
+
+
+### Changing other parameters
+
+You can update the following parameters from bash
+
+```
+$ export XDMFWRITER_ALIGNMENT=8388608
+$ export XDMFWRITER_BLOCK_SIZE=8388608
+$ export SEISSOL_CHECKPOINT_ALIGNMENT=8388608
+$ export SEISSOL_CHECKPOINT_DIRECT=1
+$ export ASYNC_MODE=THREAD
+$ export ASYNC_BUFFER_ALIGNMENT=8388608
+```
+
+or via CK
+
+```
+$ ck run program:seissol-netcdf ... --env.XDMFWRITER_ALIGNMENT=8388608 \
+    --env.XDMFWRITER_BLOCK_SIZE=8388608 \
+    --env.SEISSOL_CHECKPOINT_ALIGNMENT=8388608 \
+    --env.SEISSOL_CHECKPOINT_DIRECT=1 \
+    --env.ASYNC_MODE=THREAD \
+    --env.ASYNC_BUFFER_ALIGNMENT=8388608
+```
+
+
 
 
 
