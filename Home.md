@@ -16,18 +16,19 @@
   - [Using job managers](#using-job-managers)
     - [Slurm](#slurm)
     - [Flux](#flux)
-  - [Customizing SeisSol workflow](#customizing-seissol-workflow)
-    - [Using different MPI libraries](#using-different-mpi-libraries)
-    - [Using Intel compilers and MPI](#using-intel-compilers-and-mpi)
-      - [Detecting multiple Intel compilers](#detecting-multiple-intel-compilers)
-      - [Detecting Intel MPI library](#detecting-intel-mpi-library)
-    - [Using stable dependencies](#using-stable-dependencies)
+- [Customizing SeisSol workflow](#customizing-seissol-workflow)
+  - [Using different MPI libraries](#using-different-mpi-libraries)
+  - [Using Intel compilers and MPI](#using-intel-compilers-and-mpi)
+    - [Detecting multiple Intel compilers](#detecting-multiple-intel-compilers)
+    - [Detecting Intel MPI library](#detecting-intel-mpi-library)
+  - [Using stable dependencies](#using-stable-dependencies)
     - [Installing dependencies via Spack](#installing-dependencies-via-spack)
     - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
+  - [Using different platforms](#using-different-platforms)
     - [Using "SuperMUC Phase 2" platform](#using-supermuc-phase-2-platform)
-    - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
+  - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
     - [Using "Cori" platform](#using-cori-platform)
-    - [Changing other parameters](#changing-other-parameters)
+  - [Changing other parameters](#changing-other-parameters)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
 - [Contacting the CK community](#contacting-the-ck-community)
 - [Acknowledgments](#acknowledgments)
@@ -456,10 +457,10 @@ TBD
 
 
 
-## Customizing SeisSol workflow
+# Customizing SeisSol workflow
 
 
-### Using different MPI libraries
+## Using different MPI libraries
 
 You can detect and register other MPI libraries as follows:
 ```
@@ -476,13 +477,13 @@ $ ck install package:lib-seissol-scc18 --reuse_deps
 ```
 
 
-### Using Intel compilers and MPI
+## Using Intel compilers and MPI
 
 Note that you need to use Intel compilers and Intel MPI at the same time!
 We managed to compile and run SeisSol using 2017 and 2018 versions, 
 but encountered some run-time errors with 2019 version!
 
-#### Detecting multiple Intel compilers
+### Detecting multiple Intel compilers
 
 If you would like to use Intel compilers in the CK program workflows, but did not
 yet install them, you can first download them from [here](https://software.intel.com/en-us/intel-compilers).
@@ -501,7 +502,7 @@ If automatic detection is too slow (on NFS), use the following command:
 ```
 $ ck detect soft --tags=compiler,icc --full_path={full path to compilervars.sh}
 ```
-#### Detecting Intel MPI library
+### Detecting Intel MPI library
 
 Install Intel MPI lib following the instruction [here](https://software.seek.intel.com/performance-libraries)
 or via [**apt**](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo)
@@ -531,7 +532,7 @@ $ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
 
 
 
-### Using stable dependencies
+## Using stable dependencies
 
 ### Installing dependencies via Spack
 
@@ -544,13 +545,15 @@ TBD
 
 
 
+## Using different platforms
+
 ### Using "SuperMUC Phase 2" platform
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-### Using "Shaheen II" platform
+## Using "Shaheen II" platform
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
@@ -565,7 +568,7 @@ $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processe
 
 
 
-### Changing other parameters
+## Changing other parameters
 
 You can update the following parameters from bash
 
