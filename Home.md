@@ -26,7 +26,6 @@
     - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
   - [Using different platforms](#using-different-platforms)
     - [Using "SuperMUC Phase 2" platform](#using-supermuc-phase-2-platform)
-  - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
     - [Using "Cori" platform](#using-cori-platform)
   - [Changing other parameters](#changing-other-parameters)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
@@ -553,7 +552,7 @@ TBD
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-## Using "Shaheen II" platform
+�## Using "Shaheen II" platform
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
