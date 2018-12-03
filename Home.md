@@ -262,12 +262,12 @@ before running workflows as follows:
 
 
 ```
-$ ck install package:lib-seissol-scc18-proxy --reuse_deps
+$ ck install package:lib-seissol-proxy-scc18 --reuse_deps
 ```
 
 You can also restart installation without downloading this library as follows:
 ```
-$ ck install package:lib-seissol-scc18-proxy --reuse_deps --rebuild
+$ ck install package:lib-seissol-proxy-scc18 --reuse_deps --rebuild
 ```
 
 After you manage to successfully install it, you can run the workflow:
