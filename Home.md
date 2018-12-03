@@ -552,7 +552,7 @@ TBD
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=54 --env.KMP_AFFINITY="compact,granularity=thread"
 ```
 
-�## Using "Shaheen II" platform
+### Using "Shaheen II" platform
 
 ```
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=62 --env.KMP_AFFINITY="compact,granularity=thread"
