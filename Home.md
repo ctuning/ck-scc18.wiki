@@ -461,7 +461,13 @@ TBD
 
 ## Using different MPI libraries
 
-You can detect and register other MPI libraries as follows:
+You can install a stable OpenMPI package via CK:
+
+```
+$ ck install package:lib-openmpi-1.10.3-universal
+```
+
+You can also detect and register other MPI libraries as follows:
 ```
 $ ck detect soft:lib.mpi
 ```
