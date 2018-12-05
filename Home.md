@@ -26,6 +26,7 @@
     - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
   - [Using different platforms](#using-different-platforms)
     - [Using "SuperMUC Phase 2" platform](#using-supermuc-phase-2-platform)
+    - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
     - [Using "Cori" platform](#using-cori-platform)
   - [Changing other parameters](#changing-other-parameters)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
@@ -412,7 +413,8 @@ ck run program:seissol-netcdf --cmd_key=mpi \
               --env.MPI_NUM_PROCESSES=20 \
               --env.OMP_NUM_THREADS=8 \
               --env.SBATCH_NODES=20 \
-              --env.SBATCH_TIME="00:03:00" \
+              --env.SBATCH_TIME="00:05:00" \
+              --env.SBATCH_MEM="100000" \
                                            \
               --env.LIMIT_SEISSOL_TIME=0.1 \
                                            \
@@ -429,6 +431,7 @@ Extra parameters:
 * SBATCH_CPU_PER_TASK (default 1)
 * SBATCH_PARTITION (default "normal")
 * SBATCH_CONSTRAINT (default "mc")
+* SBATCH_MEM (default 100000) - memory limit per node in MB
 
 
 Add flag --clean to clean all SeisSol outputs and checkpoints 
