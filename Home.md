@@ -675,7 +675,8 @@ their stability and reproducibility across diverse platforms and environments!
 
 # Acknowledgments
 
-We would like to thank [CSCS](https://www.cscs.ch) for providing resources to test this CK workflow.
+We would like to thank colleagues from TUM, LLNL and UGent for very productive discussions and feedback.
+We are also thankful to [CSCS](https://www.cscs.ch) for providing resources to test this CK workflow.
 
 
 
@@ -683,15 +684,9 @@ We would like to thank [CSCS](https://www.cscs.ch) for providing resources to te
 
 # Future work
 
-We plan to add CK plugins to automatically run and validate all experiments, 
-share results and generate interactive articles similar to [this one](http://cKnowledge.org/rpi-crowd-tuning).
-
-* LLNL: add installation of all SeisSol dependencies with fixed versions (!) via [spack](https://github.com/spack/spack);
 * LLNL+dividiti: automate execution of SeisSol MPI via [Flux](https://github.com/flux-framework/flux-core);
-* UGent: check installation of dependencies via [easybuild](https://easybuild.readthedocs.io/en/latest);
-* dividiti: add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results.
-* TUM+dividiti: test validation of output
-
-We also plan to add CK workflow and packages for the latest version of SeisSol 
-with the new mesh structure and data sets in this 
-[ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository.
+* UGent+dividiti: check installation of dependencies via [easybuild](https://easybuild.readthedocs.io/en/latest);
+* If has funding: 
+** add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results.
+** automatically generate reproducible article based on [this CK example](http://cKnowledge.org/rpi-crowd-tuning)
+** build and run latest SeisSol version with the new mesh structure and data sets via [ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository.
