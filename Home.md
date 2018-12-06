@@ -62,19 +62,19 @@ across different platforms, environments and datasets.
 **Related resources**
 
 * SeisSol:
- * [Paper "Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake"](https://dl.acm.org/citation.cfm?id=3126948)
- * [Application (GitHub)](https://github.com/SeisSol/SeisSol)
- * [Wiki for SCC18](https://github.com/SeisSol/SeisSol/wiki/2018-Student-Cluster-Competition)
+  * [Paper "Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake"](https://dl.acm.org/citation.cfm?id=3126948)
+  * [Application (GitHub)](https://github.com/SeisSol/SeisSol)
+  * [Wiki for SCC18](https://github.com/SeisSol/SeisSol/wiki/2018-Student-Cluster-Competition)
 
 * Collective Knowledge:
- * [Project website](http://cKnowledge.org)
- * [Reference publications](https://github.com/ctuning/ck/wiki/Publications)
- * [Refernece presentation](https://bit.ly/reboot-open-science)
- * [Documentation](https://github.com/ctuning/ck/wiki)
- * [Getting Started Guide](https://github.com/ctuning/ck/wiki/First-steps)
+  * [Project website](http://cKnowledge.org)
+  * [Reference publications](https://github.com/ctuning/ck/wiki/Publications)
+  * [Refernece presentation](https://bit.ly/reboot-open-science)
+  * [Documentation](https://github.com/ctuning/ck/wiki)
+  * [Getting Started Guide](https://github.com/ctuning/ck/wiki/First-steps)
 
 * Events
- * [RESCUE-HPC@SC18 workshop](http://rescue-hpc.org)
+  * [RESCUE-HPC@SC18 workshop](http://rescue-hpc.org)
 
 
 
