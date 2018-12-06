@@ -42,7 +42,7 @@
 
 # Workflow authors and contributors
 
-* Grigori Fursin, dividiti/cTuning foundation (SC19 reproducibility vice-chair)
+* Grigori Fursin, dividiti/cTuning foundation
 * Flavio Vella, Free University of Bozen-Bolzano
 * Stephen Herbein, LLNL
 * Carsten Uphoff, TUM
