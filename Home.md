@@ -52,7 +52,7 @@
 
 # Introduction
 
-This repository contains a beta [Collective Knowledge](https://github.com/ctuning/ck) 
+This repository contains a proof-of-concept [Collective Knowledge](https://github.com/ctuning/ck) 
 workflow to automate installation, execution and customization of SeisSol application 
 from the [SC18 Student Cluster Competition Reproducibility Challenge](https://sc18.supercomputing.org/sc18-announces-selected-paper-for-next-student-cluster-competition-reproducibility-challenge)
 across different platforms, environments and datasets.
@@ -61,16 +61,20 @@ across different platforms, environments and datasets.
 
 **Related resources**
 
-* SeisSol paper: [Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake](https://dl.acm.org/citation.cfm?id=3126948)
-* Original SeisSol application: https://github.com/SeisSol/SeisSol
-* SeisSol wiki for SCC18: https://github.com/SeisSol/SeisSol/wiki/2018-Student-Cluster-Competition
+* SeisSol:
+** [Paper "Extreme scale multi-physics simulations of the tsunamigenic 2004 sumatra megathrust earthquake"](https://dl.acm.org/citation.cfm?id=3126948)
+** [Application (GitHub)](https://github.com/SeisSol/SeisSol)
+** [Wiki for SCC18](https://github.com/SeisSol/SeisSol/wiki/2018-Student-Cluster-Competition)
 
-* Collective Knowledge project: http://cKnowledge.org
-* Collective Knowledge documentation: https://github.com/ctuning/ck/wiki
-* Collective Knowledge vision: https://bit.ly/reboot-open-science
-* Collective Knowledge Getting Started Guide: https://github.com/ctuning/ck/wiki/First-steps
+* Collective Knowledge:
+** [Project website](http://cKnowledge.org)
+** [Reference publications](https://github.com/ctuning/ck/wiki/Publications)
+** [Refernece presentation](https://bit.ly/reboot-open-science)
+** [Documentation](https://github.com/ctuning/ck/wiki)
+** [Getting Started Guide](https://github.com/ctuning/ck/wiki/First-steps)
 
-* Related RESCUE-HPC@SC18 workshop: http://rescue-hpc.org
+* Events
+** [RESCUE-HPC@SC18 workshop](http://rescue-hpc.org)
 
 
 
