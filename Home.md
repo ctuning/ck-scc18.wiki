@@ -28,6 +28,7 @@
     - [Using "SuperMUC Phase 2" platform](#using-supermuc-phase-2-platform)
     - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
     - [Using "Cori" platform](#using-cori-platform)
+    - [Using "Piz Daint" platform](#using-piz-daint-platform)
   - [Changing other parameters](#changing-other-parameters)
   - [Running SeisSol binary without CK](#running-seissol-binary-without-ck)
 - [Contacting the CK community](#contacting-the-ck-community)
@@ -69,7 +70,7 @@ across different platforms, environments and datasets.
 * Collective Knowledge:
   * [Project website](http://cKnowledge.org)
   * [Reference publications](https://github.com/ctuning/ck/wiki/Publications)
-  * [Refernece presentation](https://bit.ly/reboot-open-science)
+  * [Reference presentation](https://bit.ly/reboot-open-science)
   * [Documentation](https://github.com/ctuning/ck/wiki)
   * [Getting Started Guide](https://github.com/ctuning/ck/wiki/First-steps)
 
@@ -548,8 +549,36 @@ $ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
 
 ### Installing dependencies via Spack
 
-TBD
+CK allows you to use (stable) packages installed by [spack](https://spack.io)
+to build and customize SeisSol via CK. 
 
+If you already use spack, you can install required dependencies as follows:
+```
+$ spack install openmpi@1.10.7 %gcc
+$ spack install netcdf@4.4.1 %gcc +mpi +dap -pic -shared ^openmpi@1.10.7 ^hdf5@1.10.4 +mpi +fortran -shared -pic
+```
+
+You can then use CK software detection plugins to register these packages for CK workflows:
+```
+$ ck detect soft:lib.mpi --extra_tags=vspack --extra_name="(spack)" --search_dir={PATH TO spack packages}
+$ ck detect soft:lib.hdf5.static --extra_tags=vparallel,vmpi,vspack --extra_name="(spack)" --search_dir={PATH TO spack packages}
+$ ck detect soft:lib.netcdf --extra_tags=vspack --extra_name="(spack)" --search_dir={PATH TO spack packages}
+```
+
+You can then rebuild SeisSol package as before while just selecting new spack packages.
+
+We also provided sample scripts to install spack with dependencies needed by SeisSol,
+and then automatically detect them by CK to be used in the program workflow in this CK entry:
+```
+$ cd `ck find script:install-seissol-deps-via-spack`
+```
+
+It has 2 scripts:
+* ./install-deps.sh (installing spack and deps)
+* ./detect-deps.sh (registering spack packages in CK)
+
+Note that this is an experimental functionality!
+                                                 
 ### Installing dependencies via EasyBuild
 
 TBD
@@ -577,6 +606,9 @@ $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processe
 $ ck run program:seissol-netcdf --cmd_key=mpi --env.MPI_NUM_PROCESSES=<<processes>> --env.OMP_NUM_THREADS=65 --env.KMP_AFFINITY="proclist =[2-66],explicit,granularity=thread"
 ```
 
+### Using "Piz Daint" platform
+
+We managed to compile and run SeisSol (SCC18 branch) via CK but we did not yet optimize it.
 
 
 
