@@ -687,6 +687,6 @@ We are also thankful to [CSCS](https://www.cscs.ch) for providing resources to t
 * LLNL+dividiti: automate execution of SeisSol MPI via [Flux](https://github.com/flux-framework/flux-core)
 * UGent+dividiti: check installation of dependencies via [easybuild](https://easybuild.readthedocs.io/en/latest)
 * dividiti (currently overbooked - need to find resources):
-** add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results
-** automatically generate reproducible article based on [this CK example](http://cKnowledge.org/rpi-crowd-tuning)
-** build and run latest SeisSol version with the new mesh structure and data sets via [ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository
+  * add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results
+  * automatically generate reproducible article based on [this CK example](http://cKnowledge.org/rpi-crowd-tuning)
+  * build and run latest SeisSol version with the new mesh structure and data sets via [ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository
