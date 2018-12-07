@@ -591,7 +591,7 @@ Note that this is an experimental functionality!
                                                  
 
 
-### Installing some dependencies via EasyBuild
+### Installing dependencies via EasyBuild
 
 We also provided a way to reuse dependencies installed via [EasyBuild](https://easybuild.readthedocs.io).
 
