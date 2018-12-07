@@ -24,7 +24,7 @@
   - [Using stable dependencies](#using-stable-dependencies)
     - [Installing dependencies via Spack](#installing-dependencies-via-spack)
     - [Installing dependencies via EasyBuild](#installing-dependencies-via-easybuild)
-  - [Using different platforms](#using-different-platforms)
+  - [Using different platforms to run SeisSol](#using-different-platforms-to-run-seissol)
     - [Using "SuperMUC Phase 2" platform](#using-supermuc-phase-2-platform)
     - [Using "Shaheen II" platform](#using-shaheen-ii-platform)
     - [Using "Cori" platform](#using-cori-platform)
@@ -645,7 +645,7 @@ Note that this is an experimental functionality!
 
 
 
-## Using different platforms
+## Using different platforms to run SeisSol
 
 ### Using "SuperMUC Phase 2" platform
 
