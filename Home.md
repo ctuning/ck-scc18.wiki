@@ -42,11 +42,15 @@
 
 # Workflow authors and contributors
 
-* Grigori Fursin, dividiti/cTuning foundation
-* Flavio Vella, Free University of Bozen-Bolzano
-* Stephen Herbein, LLNL
-* Carsten Uphoff, TUM
-* Michael Bader, TUM
+* Grigori Fursin, dividiti/cTuning foundation (CK workflow implementation)
+* Flavio Vella, Free University of Bozen-Bolzano (CK workflow implementation)
+* Stephen Herbein, LLNL (testing and Flux)
+* Todd Gamblin, LLNL (spack feedback)
+* Kenneth Hoste, Ghent University (EasyBuild feedback)
+* Damian Alvarez, Jülich Supercomputing Centre (testing and EasyBuild feedback)
+* Carsten Uphoff, TUM (testing and feedback)
+* Michael Bader, TUM (testing and feedback)
+
 
 
 
@@ -565,10 +569,16 @@ $ ck detect soft:lib.hdf5.static --extra_tags=vparallel,vmpi,vspack --extra_name
 $ ck detect soft:lib.netcdf --extra_tags=vspack --extra_name="(spack)" --search_dir={PATH TO spack packages}
 ```
 
+You can also update the following CK kernel variable to avoid specifying --search_dir all the time:
+```
+$ ck set kernel var.soft_search_dirs="{PATH to spack packages}"
+```
+
 You can then rebuild SeisSol package as before while just selecting new spack packages.
 
 We also provided sample scripts to install spack with dependencies needed by SeisSol,
-and then automatically detect them by CK to be used in the program workflow in this CK entry:
+and then automatically detect them by CK to be used in the program workflow.
+You can find them using the following command:
 ```
 $ cd `ck find script:install-seissol-deps-via-spack`
 ```
@@ -579,9 +589,58 @@ It has 2 scripts:
 
 Note that this is an experimental functionality!
                                                  
-### Installing dependencies via EasyBuild
 
-TBD
+
+### Installing some dependencies via EasyBuild
+
+We also provided a way to reuse dependencies installed via [EasyBuild](https://easybuild.readthedocs.io).
+
+If you have packages installed by EasyBuild such as GCC, you can reuse them 
+in a similar way as described in previous sub-section:
+
+```
+$ ck detect soft:compiler.gcc --extra_tags=veasybuild --extra_name="(easybuild)" --search_dir={PATH TO EasyBuild packages}
+$ ck detect soft:lib.mpi --extra_tags=veasybuild --extra_name="(easybuild)" --search_dir={PATH TO EasyBuild packages}
+$ ck detect soft:lib.hdf5.static --extra_tags=vparallel,vmpi,veasybuild --extra_name="(easybuild)" --search_dir={PATH TO EasyBuild packages}
+$ ck detect soft:lib.netcdf --extra_tags=veasybuild --extra_name="(easybuild)" --search_dir={PATH TO EasyBuild packages}
+```
+
+We successfully recompiled and run SeisSol using GCC 6.4.0 from EasyBuild package installed on "Piz Daint" 
+using [EasyBuild installation notes](https://easybuild.readthedocs.io/en/latest/Installation.html) as follows:
+
+```
+$ export EASYBUILD_PREFIX={PATH where EasyBuild will be installed}
+
+$ wget https://raw.githubusercontent.com/easybuilders/easybuild-framework/develop/easybuild/scripts/bootstrap_eb.py
+
+$ python bootstrap_eb.py $EASYBUILD_PREFIX
+
+$ export EASYBUILD_MODULES_TOOL=EnvironmentModulesC
+
+$ module use $EASYBUILD_PREFIX/modules/all
+
+$ module load EasyBuild
+
+$ eb --module-syntax=Tcl foss-2018a.eb --robot --ignore-osdeps
+
+$ ck detect soft:compiler.gcc --extra_tags=veasybuild --extra_name="(easybuild)" --search_dir=${EASYBUILD_PREFIX}/software
+```
+
+We also provided sample scripts to install EasyBuild and then automatically 
+detect GCC by CK to be used in the program workflow.
+You can find them using the following command:
+```
+$ cd `ck find script:install-seissol-deps-via-eb`
+```
+
+It has 2 scripts:
+* ./install-deps.sh (installing EasyBuild and GCC)
+* ./detect-deps.sh (registering EasyBuild GCC in CK)
+
+Note that this is an experimental functionality!
+
+
+
 
 
 
