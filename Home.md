@@ -176,10 +176,10 @@ $ ck run program:seissol-proxy
 
 CK concept of [portable workflows](https://github.com/ctuning/ck/wiki/Portable-workflows) 
 is to let users describe software dependencies (libraries, frameworks, data sets, models)
-required to build and run their applications using semantic tags and version ranges. 
-See example of such dependencies 
-in this [meta.json file](https://github.com/ctuning/ck-scc18/blob/master/program/seissol-proxy/.cm/meta.json#L20) 
-of the above workflow.
+required to build and run their applications using simple semantic tags and version ranges. 
+See example of such dependencies in this 
+[CK meta.json file](https://github.com/ctuning/ck-scc18/blob/master/program/seissol-proxy/.cm/meta.json#L20) 
+for the above program workflow.
 
 CK will then attempt to automatically detect all dependencies 
 using [shared CK software plugins](http://cKnowledge.org/shared-soft-detection-plugins.html)
@@ -187,7 +187,9 @@ and performing an exhaustive search in system and user directories.
 Whenever multiple acceptable versions of a given dependency are found,
 CK will ask you to choose which one to use. 
 Based on your selection, CK will then register this version 
-in the CK "local" repository  (CK scratch pad) using "env" entry. 
+in the CK "local" repository  (CK scratch pad) using "env" entry,
+and will create a simple batch "env.sh" file with pre-set PATH, LD_LIBRARY_PATH 
+and other environment variables.
 
 You can see all detected and registered dependencies as follows:
 
@@ -285,7 +287,13 @@ After you manage to successfully install it, you can run the workflow:
 ck run program:seissol-proxy
 ```
 
+Note that by default we use OpenMPI and older versions of other dependencies 
+which do not give you the best performance but serve more as 
+a stable proof-of-concept of experiment automation. 
 
+Our future work includes adding dependencies and optimization parameters 
+to obtain the best performance across different supercomputers 
+based on SCC18 submissions.
 
 
 
@@ -750,3 +758,4 @@ We are also thankful to [CSCS](https://www.cscs.ch) for providing resources to t
   * automatically generate reproducible article based on [this CK example](http://cKnowledge.org/rpi-crowd-tuning)
   * build and run latest SeisSol version with the new mesh structure and data sets via [ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository
   * improve CK documentation with all APIs and a better guide for contributors
+* Add optimized versions from SCC18 participants
