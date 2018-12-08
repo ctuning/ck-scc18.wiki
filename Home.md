@@ -559,6 +559,20 @@ $ ck detect soft --tags=lib,mpi,intel --full_path={full path to mpiicc}
 
 ## Using stable dependencies
 
+The main concept of CK is to automatically detect already installed 
+dependencies for a given workflow to [automatically adapt it](https://github.com/ctuning/ck/wiki/Portable-workflows)
+to evolving and latest environments on diverse user machines!
+
+While very flexible, such approach may sometimes result 
+in selecting inappropriate and incompatible dependencies.
+In such case, we would also like to be able to pre-install
+and use stable (validated) dependencies. This can be done via 
+[spack](https://spack.io) and [EasyBuild](https://easybuild.readthedocs.io).
+
+
+
+
+
 ### Installing dependencies via Spack
 
 CK allows you to use (stable) packages installed by [spack](https://spack.io)
