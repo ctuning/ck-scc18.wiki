@@ -60,7 +60,8 @@
 This repository contains a proof-of-concept [Collective Knowledge](https://github.com/ctuning/ck) 
 workflow to automate installation, execution and customization of SeisSol application 
 from the [SC18 Student Cluster Competition Reproducibility Challenge](https://sc18.supercomputing.org/sc18-announces-selected-paper-for-next-student-cluster-competition-reproducibility-challenge)
-across different platforms, environments and datasets.
+across different platforms, environments and datasets. See [CK motivation](https://github.com/ctuning/ck/wiki/Publications)
+about our concept of reproducible articles with portable workflows and reusable research components.
 
 *Note that this is an ongoing and evolving project!*
 
@@ -73,13 +74,14 @@ across different platforms, environments and datasets.
 
 * Collective Knowledge:
   * [Project website](http://cKnowledge.org)
-  * [Reference publications](https://github.com/ctuning/ck/wiki/Publications)
-  * [Reference presentation](https://bit.ly/reboot-open-science)
+  * [CK motivation publications](https://github.com/ctuning/ck/wiki/Publications)
+  * [Presentation](https://bit.ly/reboot-open-science)
   * [Documentation](https://github.com/ctuning/ck/wiki)
   * [Getting Started Guide](https://github.com/ctuning/ck/wiki/First-steps)
 
 * Events
   * [RESCUE-HPC@SC18 workshop](http://rescue-hpc.org)
+  * [Artifact Evaluation](http://cTuning.org/ae)
 
 
 
