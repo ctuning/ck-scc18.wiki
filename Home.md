@@ -774,4 +774,5 @@ We are also thankful to [CSCS](https://www.cscs.ch) for providing resources to t
   * automatically generate reproducible article based on [this CK example](http://cKnowledge.org/rpi-crowd-tuning)
   * build and run latest SeisSol version with the new mesh structure and data sets via [ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository
   * improve CK documentation with all APIs and a better guide for contributors
+* Test automatic generation of a reproducible article via CK based on this [example](http://cKnowledge.org/rpi-crowd-tuning)
 * Add optimized versions from SCC18 participants

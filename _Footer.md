@@ -1,1 +1,1 @@
-[Powered by Collective Knowledge](http://cKnowledge.org)
+Powered by [open-source Collective Knowledge technology](http://cKnowledge.org)
