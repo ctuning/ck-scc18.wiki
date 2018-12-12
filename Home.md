@@ -100,10 +100,10 @@ If you have never used CK, we also suggest you to check this
 [CK getting started guide](https://github.com/ctuning/ck/wiki/First-Steps).
 
 You may also want to check how to [customize your CK installation](https://github.com/ctuning/ck/wiki/Customization).
-For example, you can force CK to install all packages (code, data sets and models) to your scratch file system 
-instead of the default ${HOME}/CK-TOOLS by specifying the path using environment variable "CK_TOOLS"! 
-You can also specify where to install all CK repositories instead of the default ${HOME}/CK 
-using environment variable "CK_REPOS".
+
+For example, you can force CK to install all repositories and packages (code, data sets and models) 
+to your **parallel IO or scratch file system** instead of the default ${HOME}/CK and ${HOME}/CK-TOOLS
+by specifying paths using environment variables "CK_REPOS" and "CK_TOOLS" respectively! 
 
 
 
