@@ -132,8 +132,7 @@ or even contribute patches, updates, new workflows and research components!*
 
 
 
-
-# Installing CK workflow for SeisSol
+# Installing "live" CK workflow for SeisSol
 
 ```
 $ ck pull repo:ck-scc18
@@ -156,7 +155,7 @@ $ ck find repo:ck-scc18
 
 
 
-# Updating this workflow and dependencies
+## Updating "live" workflow and dependencies
 
 You can update all CK components (including CK framework if you installed it from GitHub) 
 at any time as follows:
@@ -175,6 +174,27 @@ You can turn off interactive mode by adding '-f' flag:
 ```
 $ ck clean env:* -f
 ```
+
+
+
+
+
+# Installing stable snapshot of CK workflow from Zenodo
+
+Live CK workflows are continously updated by the community and may sometimes fail.
+If you want to use the stable CK workflow for SeisSol, you can download 
+the following self-contained snapshot from Zenodo:
+
+```
+$ wget https://zenodo.org/record/2422877/files/ck-snapshot-scc18-20181219.zip
+$ unzip ck-snapshot-scc18-20181219.zip
+$ . ./start_virtual_ck.sh
+
+```
+
+You are now ready to use this CK workflow.
+
+
 
 
 
