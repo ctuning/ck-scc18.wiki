@@ -5,9 +5,9 @@
 - [Workflow authors and contributors](#workflow-authors-and-contributors)
 - [Introduction](#introduction)
 - [Installing and customizing CK](#installing-and-customizing-ck)
-- [Installing "live" CK workflow for SeisSol](#installing-live-ck-workflow-for-seissol)
+  - [Installing "live" CK workflow for SeisSol](#installing-live-ck-workflow-for-seissol)
   - [Updating "live" workflow and dependencies](#updating-live-workflow-and-dependencies)
-- [Installing stable snapshot of CK workflow from Zenodo](#installing-stable-snapshot-of-ck-workflow-from-zenodo)
+  - [Installing stable snapshot of CK workflow from Zenodo](#installing-stable-snapshot-of-ck-workflow-from-zenodo)
 - [Testing SeisSol proxy application via CK](#testing-seissol-proxy-application-via-ck)
 - [Installing SeisSol proxy library manually](#installing-seissol-proxy-library-manually)
 - [Preparing and running SeisSol MPI workflow](#preparing-and-running-seissol-mpi-workflow)
@@ -133,7 +133,7 @@ or even contribute patches, updates, new workflows and research components!*
 
 
 
-# Installing "live" CK workflow for SeisSol
+## Installing "live" CK workflow for SeisSol
 
 ```
 $ ck pull repo:ck-scc18
@@ -180,7 +180,7 @@ $ ck clean env:* -f
 
 
 
-# Installing stable snapshot of CK workflow from Zenodo
+## Installing stable snapshot of CK workflow from Zenodo
 
 Live CK workflows are continously updated by the community and may sometimes fail.
 If you want to use the stable CK workflow for SeisSol, you can download 
