@@ -803,6 +803,13 @@ Further details:
 Please follow this [guide](https://github.com/ctuning/ck/wiki/Adding-new-workflows) (will be updated in Q1 2019)
 and feel free to get in touch with the [CK community](https://github.com/ctuning/ck/wiki/Contacts)!
 
+For example, researchers can create more complex CK workflows which will automatically compile, run and validate
+multiple applications with different compilers, data sets and models across different platforms while
+sharing, visualizing and comparing experimental results via a customizable dashboard, 
+and automatically generating interactive and reproducible article as show in the following CK-powered projects:
+* http://cKnowledge.org/rpi-crowd-tuning
+* https://github.com/SamAinsworth/reproduce-cgo2017-paper (See [CK workflow module](https://github.com/SamAinsworth/reproduce-cgo2017-paper/blob/master/module/workflow-from-cgo2017-paper/module.py))
+* https://github.com/ctuning/ck-request-asplos18-results
 
 
 
