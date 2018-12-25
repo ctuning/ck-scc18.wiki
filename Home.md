@@ -74,7 +74,7 @@ This repository contains a proof-of-concept [Collective Knowledge](https://githu
 workflow to automate installation, execution and customization of SeisSol application 
 from the [SC18 Student Cluster Competition Reproducibility Challenge](https://sc18.supercomputing.org/sc18-announces-selected-paper-for-next-student-cluster-competition-reproducibility-challenge)
 across different platforms, environments and datasets. See [CK motivation](https://github.com/ctuning/ck/wiki/Publications)
-about our concept to automatically generate reproducible articles with portable workflows and reusable research components.
+about our concept to automatically generate reproducible articles with portable workflows and reusable research components based on DevOps principles.
 
 *Note that this is an ongoing and evolving project!*
 
