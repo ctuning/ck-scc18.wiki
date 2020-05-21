@@ -47,13 +47,12 @@
 
 # Workflow authors and contributors
 
-* Grigori Fursin, dividiti/cTuning foundation (CK workflow implementation)
+* Grigori Fursin, cTuning foundation (CK workflow implementation)
 * Flavio Vella, Free University of Bozen-Bolzano (CK workflow implementation)
 * Stephen Herbein, LLNL (testing and Flux)
 * Todd Gamblin, LLNL (spack feedback)
 * Kenneth Hoste, Ghent University (EasyBuild feedback)
 * Damian Alvarez, Jülich Supercomputing Centre (testing and EasyBuild feedback)
-* Anton Lokhmotov, dividiti (feedback)
 * Carsten Uphoff, TUM (testing and feedback)
 * Michael Bader, TUM (testing and feedback)
 
@@ -833,18 +832,3 @@ their stability and reproducibility across diverse platforms and environments!
 We would like to thank colleagues from TUM, LLNL and UGent for very productive discussions and feedback.
 We are also thankful to [CSCS](https://www.cscs.ch) for providing resources to test this CK workflow.
 
-
-
-
-
-# Future work
-
-* LLNL+dividiti: automate execution of SeisSol MPI via [Flux](https://github.com/flux-framework/flux-core)
-* UGent+dividiti: check installation of dependencies via [easybuild](https://easybuild.readthedocs.io/en/latest)
-* dividiti (currently overbooked - need to find resources):
-  * add public [CK scoreboard](http://cKnowledge.org/repo) to exchange results
-  * automatically generate reproducible article based on [this CK example](http://cKnowledge.org/rpi-crowd-tuning)
-  * build and run latest SeisSol version with the new mesh structure and data sets via [ck-graph-analytics](https://github.com/ctuning/ck-graph-analytics) repository
-  * improve CK documentation with all APIs and a better guide for contributors
-* Test automatic generation of a reproducible article via CK based on this [example](http://cKnowledge.org/rpi-crowd-tuning)
-* Add optimized versions from SCC18 participants
